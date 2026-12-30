@@ -17,3 +17,5 @@ DATABASES = {
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 USE_TZ = True
+
+ROOT_URLCONF = "accuknox_project.urls"

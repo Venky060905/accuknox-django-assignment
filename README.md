@@ -25,6 +25,14 @@ python manage.py test
 All experiment code is in [signals_demo/experiments.py](signals_demo/experiments.py);
 the assertions are in [signals_demo/tests.py](signals_demo/tests.py).
 
+## Run in a browser
+
+```
+python manage.py runserver
+```
+
+Open http://127.0.0.1:8000/. Each page runs its experiment live.
+
 ## Question 1: Synchronous or asynchronous by default?
 
 **Synchronous.** `send()` calls each receiver one after another and returns only

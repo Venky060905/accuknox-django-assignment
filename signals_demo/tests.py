@@ -41,3 +41,17 @@ class SignalBehaviourTests(TransactionTestCase):
 
     def test_q3_caveat_autocommit_row_survives(self):
         self.assertEqual(experiments.autocommit_experiment(), {"orders": 1, "audit_logs": 0})
+
+
+class PageTests(TransactionTestCase):
+    def test_pages_load(self):
+        for url in ["/", "/question1/", "/question2/", "/question3/", "/rectangle/"]:
+            self.assertEqual(self.client.get(url).status_code, 200, url)
+
+    def test_rectangle_page_uses_query_parameters(self):
+        response = self.client.get("/rectangle/?length=7&width=3")
+        self.assertContains(response, "{&#x27;length&#x27;: 7}")
+        self.assertContains(response, "{&#x27;width&#x27;: 3}")
+
+    def test_rectangle_page_rejects_non_integers(self):
+        self.assertEqual(self.client.get("/rectangle/?length=abc").status_code, 400)
